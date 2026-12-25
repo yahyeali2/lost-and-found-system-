@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<!-- FindIt Report Found Page | Django later: this page will extend templates/base.html -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Report a found item on the FindIt university lost and found system.">
+    <title>Report Found Item | FindIt</title>
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- ===== HEADER START ===== -->
+    <!-- Django later: move this shared header into templates/base.html -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a class="brand" href="index.html" aria-label="FindIt home">
+                <img src="images/logo.svg" alt="FindIt logo" width="42" height="42">
+                <span class="brand-text">
+                    <span class="brand-name">Find<span>It</span></span>
+                    <span class="brand-tagline">UNIVERSITY LOST &amp; FOUND</span>
+                </span>
+            </a>
+
+            <!-- Pure HTML/CSS mobile menu toggle (no JavaScript) -->
+            <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open navigation menu">
+            <label for="nav-toggle" class="nav-toggle-btn">
+                <span></span><span></span><span></span>
+            </label>
+
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="browse.html">Browse Items</a></li>
+                    <li><a href="report_lost.html">Report Lost</a></li>
+                    <li><a href="report_found.html" class="active" aria-current="page">Report Found</a></li>
+                    <li><a href="my_reports.html">My Reports</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a class="btn btn-outline btn-sm" href="login.html">Log In</a>
+                    <a class="btn btn-primary btn-sm" href="register.html">Register</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- ===== HEADER END ===== -->
+
+    <!-- ===== MAIN CONTENT START ===== -->
+    <!-- Django later: place this page content inside the content block of base.html -->
+    <main id="main-content" class="page-main">
+
+        <!-- ================= PAGE HEADER ================= -->
+        <section class="page-header">
+            <div class="container">
+                <div class="breadcrumb"><a href="index.html">Home</a> / Report Found Item</div>
+                <h1>Report a Found Item</h1>
+                <p>Found something on campus? Post it here so its owner can find it quickly and safely.</p>
+            </div>
+        </section>
+
+        <!-- ================= REPORT FOUND FORM ================= -->
+        <div class="container">
+            <div class="form-card wide">
+                <div class="form-header">
+                    <span class="badge badge-found">Found Report</span>
+                    <h1>Item Details</h1>
+                    <p>Fields marked with <span class="required">*</span> are required.</p>
+                </div>
+
+                <!--
+                    Django later:
+                    Set action to the named URL 'report_found' and add the
+                    Django CSRF token as the first field inside the form.
+                    Keep method="post" and enctype="multipart/form-data"
+                    so Django can save the report and the uploaded image.
+                -->
+                <form action="report_found.html" method="post" enctype="multipart/form-data">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="found-name">Item Name <span class="required">*</span></label>
+                            <input class="form-control" type="text" id="found-name" name="item_name"
+                                   placeholder="e.g. Black Wireless Headphones" minlength="3" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="found-category">Item Category <span class="required">*</span></label>
+                            <select class="form-control" id="found-category" name="category" required>
+                                <option value="">Select a category</option>
+                                <option value="Bags">Bags</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="ID & Cards">ID &amp; Cards</option>
+                                <option value="Keys">Keys</option>
+                                <option value="Books & Notes">Books &amp; Notes</option>
+                                <option value="Personal Items">Personal Items</option>
+                                <option value="Clothing">Clothing</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="found-location">Location Where the Item Was Found <span class="required">*</span></label>
+                            <input class="form-control" type="text" id="found-location" name="location"
+                                   placeholder="e.g. Engineering Lecture Hall B" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="found-date">Date Found <span class="required">*</span></label>
+                            <input class="form-control" type="date" id="found-date" name="date_found" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="found-description">Item Description <span class="required">*</span></label>
+                        <textarea class="form-control" id="found-description" name="description"
+                                  placeholder="Describe the item, its condition, and where exactly you found it..."
+                                  minlength="15" required></textarea>
+                        <small class="form-help">Write at least 15 characters. Do not post private information from cards or documents.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="found-image">Item Image</label>
+                        <input class="form-control" type="file" id="found-image" name="image"
+                               accept="image/png, image/jpeg, image/webp, image/gif">
+                        <small class="form-help">Optional. JPG, PNG, WEBP, or GIF. A clear photo helps the owner confirm the item.</small>
+                    </div>
+
+                    <fieldset class="form-section">
+                        <legend>Contact Information</legend>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="found-phone">Phone Number <span class="required">*</span></label>
+                                <input class="form-control" type="tel" id="found-phone" name="phone"
+                                       placeholder="e.g. +1 555 0142" autocomplete="tel"
+                                       pattern="[0-9+()\\-\\s]{7,20}"
+                                       title="Enter a valid phone number with 7 to 20 digits or symbols."
+                                       required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="found-email">Email Address <span class="required">*</span></label>
+                                <input class="form-control" type="email" id="found-email" name="email"
+                                       placeholder="e.g. help@findit.university.edu" autocomplete="email" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="found-pickup">Pickup Location (Optional)</label>
+                            <input class="form-control" type="text" id="found-pickup" name="pickup_location"
+                                   placeholder="e.g. Main Library Help Desk">
+                            <small class="form-help">Where can the owner collect this item? Only approved contact details appear on the item page.</small>
+                        </div>
+                    </fieldset>
+
+                    <div class="btn-group">
+                        <button class="btn btn-primary" type="submit">Submit Found Report</button>
+                        <a class="btn btn-outline" href="browse.html">Cancel</a>
+                    </div>
+                </form>
+
+                <div class="demo-note">
+                    <strong>Frontend preview</strong>
+                    This form uses POST and file upload fields ready for Django. Nothing is saved until the backend is connected.
+                </div>
+            </div>
+        </div>
+
+    </main>
+    <!-- ===== MAIN CONTENT END ===== -->
+
+    <!-- ===== FOOTER START ===== -->
+    <!-- Django later: move this shared footer into templates/base.html -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a class="brand" href="index.html">
+                        <img src="images/logo.svg" alt="FindIt logo" width="42" height="42">
+                        <span class="brand-text">
+                            <span class="brand-name">Find<span>It</span></span>
+                            <span class="brand-tagline">UNIVERSITY LOST &amp; FOUND</span>
+                        </span>
+                    </a>
+                    <p>FindIt helps students, teachers, and staff reunite with lost belongings across campus. Report an item, search listings, and help return what matters.</p>
+                </div>
+                <div>
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="browse.html">Browse Items</a></li>
+                        <li><a href="my_reports.html">My Reports</a></li>
+                        <li><a href="login.html">Log In</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Report an Item</h3>
+                    <ul class="footer-links">
+                        <li><a href="report_lost.html">Report Lost Item</a></li>
+                        <li><a href="report_found.html">Report Found Item</a></li>
+                        <li><a href="browse.html?type=lost">Lost Items</a></li>
+                        <li><a href="browse.html?type=found">Found Items</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Campus Help Desk</h3>
+                    <p>Main Library, Ground Floor</p>
+                    <p>Email: help@findit.university.edu</p>
+                    <p>Phone: (01) 555-0142</p>
+                    <p>Monday – Friday, 9:00 AM – 5:00 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 FindIt &middot; University Lost and Found System. Built with HTML5 and CSS3.
+            </div>
+        </div>
+    </footer>
+    <!-- ===== FOOTER END ===== -->
+</body>
+</html>

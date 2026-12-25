@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<!-- FindIt Browse Items Page | Django later: this page will extend templates/base.html -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Search and filter lost and found items reported across the FindIt campus community.">
+    <title>Browse Items | FindIt</title>
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- ===== HEADER START ===== -->
+    <!-- Django later: move this shared header into templates/base.html -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a class="brand" href="index.html" aria-label="FindIt home">
+                <img src="images/logo.svg" alt="FindIt logo" width="42" height="42">
+                <span class="brand-text">
+                    <span class="brand-name">Find<span>It</span></span>
+                    <span class="brand-tagline">UNIVERSITY LOST &amp; FOUND</span>
+                </span>
+            </a>
+
+            <!-- Pure HTML/CSS mobile menu toggle (no JavaScript) -->
+            <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open navigation menu">
+            <label for="nav-toggle" class="nav-toggle-btn">
+                <span></span><span></span><span></span>
+            </label>
+
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="browse.html" class="active" aria-current="page">Browse Items</a></li>
+                    <li><a href="report_lost.html">Report Lost</a></li>
+                    <li><a href="report_found.html">Report Found</a></li>
+                    <li><a href="my_reports.html">My Reports</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a class="btn btn-outline btn-sm" href="login.html">Log In</a>
+                    <a class="btn btn-primary btn-sm" href="register.html">Register</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- ===== HEADER END ===== -->
+
+    <!-- ===== MAIN CONTENT START ===== -->
+    <!-- Django later: place this page content inside the content block of base.html -->
+    <main id="main-content" class="page-main">
+
+        <!-- ================= PAGE HEADER ================= -->
+        <section class="page-header">
+            <div class="container">
+                <div class="breadcrumb"><a href="index.html">Home</a> / Browse Items</div>
+                <h1>Browse Lost &amp; Found Items</h1>
+                <p>Search campus listings by name, category, report type, or current item status.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+
+                <!-- ================= SEARCH AND FILTERS ================= -->
+                <!-- Django later: this GET form sends q, category, type, and status to your item list view -->
+                <div class="filter-panel">
+                    <form class="filter-form" action="browse.html" method="get" role="search">
+                        <div class="form-group">
+                            <label for="filter-q">Search Items</label>
+                            <input class="form-control" type="search" id="filter-q" name="q"
+                                   placeholder="Search by item name or location...">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="filter-category">Category</label>
+                            <select class="form-control" id="filter-category" name="category">
+                                <option value="">All categories</option>
+                                <option value="Bags">Bags</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="ID & Cards">ID &amp; Cards</option>
+                                <option value="Keys">Keys</option>
+                                <option value="Books & Notes">Books &amp; Notes</option>
+                                <option value="Personal Items">Personal Items</option>
+                                <option value="Clothing">Clothing</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="filter-type">Report Type</label>
+                            <select class="form-control" id="filter-type" name="type">
+                                <option value="">All types</option>
+                                <option value="lost">Lost</option>
+                                <option value="found">Found</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="filter-status">Item Status</label>
+                            <select class="form-control" id="filter-status" name="status">
+                                <option value="">All statuses</option>
+                                <option value="open">Open</option>
+                                <option value="claimed">Claimed</option>
+                                <option value="resolved">Resolved</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-actions">
+                            <button class="btn btn-primary" type="submit">Apply</button>
+                            <a class="btn btn-outline" href="browse.html">Clear</a>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="results-bar">
+                    <div>
+                        <h2>All Reported Items</h2>
+                        <p>Showing 8 sample campus items &middot; Lost or Found badge + current status badge</p>
+                    </div>
+                    <a class="btn btn-outline btn-sm" href="report_lost.html">+ Report an Item</a>
+                </div>
+
+                <!-- ================= ITEM CARDS ================= -->
+                <!-- Django later: replace these sample cards with a loop over items from the database -->
+                <div class="card-grid">
+
+                    <!-- Item 1 -->
+                    <article class="item-card">
+                        <div class="item-image">
+                            <div class="badge-stack">
+                                <span class="badge badge-lost">Lost</span>
+                                <span class="status-badge status-open">Open</span>
+                            </div>
+                            <img src="images/backpack.svg" alt="Blue university backpack">
+                        </div>
+                        <div class="item-card-body">
+                            <span class="category-pill">Bags</span>
+                            <h3>Blue University Backpack</h3>
+                            <p class="item-meta"><strong>Location:</strong> Main Library, 2nd Floor</p>
+                            <p class="item-meta"><strong>Date:</strong> Dec 18, 2026</p>
+                            <div class="item-card-footer">
+                                <span class="date">ID #FI-1024</span>
+                                <a class="details-link" href="item_details.html">View Details &rarr;</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 2 -->
+                    <article class="item-card">
+                        <div class="item-image">
+                            <div class="badge-stack">
+                                <span class="badge badge-found">Found</span>
+                                <span class="status-badge status-open">Open</span>
+                            </div>
+                            <img src="images/headphones.svg" alt="Black wireless headphones">
+                        </div>
+                        <div class="item-card-body">
+                            <span class="category-pill">Electronics</span>
+                            <h3>Wireless Headphones</h3>
+                            <p class="item-meta"><strong>Location:</strong> Engineering Hall B</p>
+                            <p class="item-meta"><strong>Date:</strong> Dec 19, 2026</p>
+                            <div class="item-card-footer">
+                                <span class="date">ID #FI-1025</span>
+                                <a class="details-link" href="item_details.html">View Details &rarr;</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 3 -->
+                    <article class="item-card">
+                        <div class="item-image">
+                            <div class="badge-stack">
+                                <span class="badge badge-lost">Lost</span>
+                                <span class="status-badge status-claimed">Claimed</span>
+                            </div>
+                            <img src="images/student-id.svg" alt="University student ID card">
+                        </div>
+                        <div class="item-card-body">
+                            <span class="category-pill">ID &amp; Cards</span>
+                            <h3>Student ID Card</h3>
+                            <p class="item-meta"><strong>Location:</strong> Student Union Building</p>
+                            <p class="item-meta"><strong>Date:</strong> Dec 17, 2026</p>
+                            <div class="item-card-footer">
+                                <span class="date">ID #FI-1023</span>
+                                <a class="details-link" href="item_details.html">View Details &rarr;</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 4 -->
+                    <article class="item-card">
+                        <div class="item-image">
+                            <div class="badge-stack">
+                                <span class="badge badge-found">Found</span>
+                                <span class="status-badge status-open">Open</span>
+                            </div>
+                            <img src="images/keys.svg" alt="Set of keys with blue tag">
+                        </div>
+                        <div class="item-card-body">
+                            <span class="category-pill">Keys</span>
+                            <h3>Key Ring with Blue Tag</h3>
+                            <p class="item-meta"><strong>Location:</strong> Campus Cafeteria</p>
+                            <p class="item-meta"><strong>Date:</strong> Dec 20, 2026</p>
+                            <div class="item-card-footer">
+                                <span class="date">ID #FI-1026</span>
+                                <a class="details-link" href="item_details.html">View Details &rarr;</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 5 -->
+                    <article class="item-card">
+                        <div class="item-image">
+                            <div class="badge-stack">
+                                <span class="badge badge-lost">Lost</span>
+                                <span class="status-badge status-resolved">Resolved</span>
+                            </div>
+                            <img src="images/water-bottle.svg" alt="Stainless steel water bottle">
+                        </div>
+                        <div class="item-card-body">
+                            <span class="category-pill">Personal Items</span>
+                            <h3>Stainless Steel Water Bottle</h3>
+                            <p class="item-meta"><strong>Location:</strong> Sports Complex</p>
+                            <p class="item-meta"><strong>Date:</strong> Dec 16, 2026</p>
+                            <div class="item-card-footer">
+                                <span class="date">ID #FI-1022</span>
+                                <a class="details-link" href="item_details.html">View Details &rarr;</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 6 -->
+                    <article class="item-card">
+                        <div class="item-image">
+                            <div class="badge-stack">
+                                <span class="badge badge-lost">Lost</span>
+                                <span class="status-badge status-open">Open</span>
+                            </div>
+                            <img src="images/calculator.svg" alt="Black scientific calculator">
+                        </div>
+                        <div class="item-card-body">
+                            <span class="category-pill">Electronics</span>
+                            <h3>Graphing Calculator</h3>
+                            <p class="item-meta"><strong>Location:</strong> Science Building, Room 204</p>
+                            <p class="item-meta"><strong>Date:</strong> Dec 15, 2026</p>
+                            <div class="item-card-footer">
+                                <span class="date">ID #FI-1021</span>
+                                <a class="details-link" href="item_details.html">View Details &rarr;</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 7 -->
+                    <article class="item-card">
+                        <div class="item-image">
+                            <div class="badge-stack">
+                                <span class="badge badge-found">Found</span>
+                                <span class="status-badge status-claimed">Claimed</span>
+                            </div>
+                            <img src="images/notebook.svg" alt="Blue calculus notebook">
+                        </div>
+                        <div class="item-card-body">
+                            <span class="category-pill">Books &amp; Notes</span>
+                            <h3>Calculus II Notebook</h3>
+                            <p class="item-meta"><strong>Location:</strong> Admin Block, Reception</p>
+                            <p class="item-meta"><strong>Date:</strong> Dec 21, 2026</p>
+                            <div class="item-card-footer">
+                                <span class="date">ID #FI-1027</span>
+                                <a class="details-link" href="item_details.html">View Details &rarr;</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 8 -->
+                    <article class="item-card">
+                        <div class="item-image">
+                            <div class="badge-stack">
+                                <span class="badge badge-found">Found</span>
+                                <span class="status-badge status-resolved">Resolved</span>
+                            </div>
+                            <img src="images/sunglasses.svg" alt="Black sunglasses with grey case">
+                        </div>
+                        <div class="item-card-body">
+                            <span class="category-pill">Personal Items</span>
+                            <h3>Black Sunglasses</h3>
+                            <p class="item-meta"><strong>Location:</strong> University Bus Stop</p>
+                            <p class="item-meta"><strong>Date:</strong> Dec 22, 2026</p>
+                            <div class="item-card-footer">
+                                <span class="date">ID #FI-1028</span>
+                                <a class="details-link" href="item_details.html">View Details &rarr;</a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="empty-note">
+                    The search and filters above are frontend controls. Django will filter these items from the database when the backend is connected.
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+    <!-- ===== MAIN CONTENT END ===== -->
+
+    <!-- ===== FOOTER START ===== -->
+    <!-- Django later: move this shared footer into templates/base.html -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a class="brand" href="index.html">
+                        <img src="images/logo.svg" alt="FindIt logo" width="42" height="42">
+                        <span class="brand-text">
+                            <span class="brand-name">Find<span>It</span></span>
+                            <span class="brand-tagline">UNIVERSITY LOST &amp; FOUND</span>
+                        </span>
+                    </a>
+                    <p>FindIt helps students, teachers, and staff reunite with lost belongings across campus. Report an item, search listings, and help return what matters.</p>
+                </div>
+                <div>
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="browse.html">Browse Items</a></li>
+                        <li><a href="my_reports.html">My Reports</a></li>
+                        <li><a href="login.html">Log In</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Report an Item</h3>
+                    <ul class="footer-links">
+                        <li><a href="report_lost.html">Report Lost Item</a></li>
+                        <li><a href="report_found.html">Report Found Item</a></li>
+                        <li><a href="browse.html?type=lost">Lost Items</a></li>
+                        <li><a href="browse.html?type=found">Found Items</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Campus Help Desk</h3>
+                    <p>Main Library, Ground Floor</p>
+                    <p>Email: help@findit.university.edu</p>
+                    <p>Phone: (01) 555-0142</p>
+                    <p>Monday – Friday, 9:00 AM – 5:00 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 FindIt &middot; University Lost and Found System. Built with HTML5 and CSS3.
+            </div>
+        </div>
+    </footer>
+    <!-- ===== FOOTER END ===== -->
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<!-- FindIt Register Page | Django later: this page will extend templates/base.html -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create a FindIt account to report and track lost and found items.">
+    <title>Register | FindIt</title>
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- ===== HEADER START ===== -->
+    <!-- Django later: move this shared header into templates/base.html -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a class="brand" href="index.html" aria-label="FindIt home">
+                <img src="images/logo.svg" alt="FindIt logo" width="42" height="42">
+                <span class="brand-text">
+                    <span class="brand-name">Find<span>It</span></span>
+                    <span class="brand-tagline">UNIVERSITY LOST &amp; FOUND</span>
+                </span>
+            </a>
+
+            <!-- Pure HTML/CSS mobile menu toggle (no JavaScript) -->
+            <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open navigation menu">
+            <label for="nav-toggle" class="nav-toggle-btn">
+                <span></span><span></span><span></span>
+            </label>
+
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="browse.html">Browse Items</a></li>
+                    <li><a href="report_lost.html">Report Lost</a></li>
+                    <li><a href="report_found.html">Report Found</a></li>
+                    <li><a href="my_reports.html">My Reports</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a class="btn btn-outline btn-sm" href="login.html">Log In</a>
+                    <a class="btn btn-primary btn-sm" href="register.html" aria-current="page" style="background: var(--primary-dark); color: #fff;">Register</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- ===== HEADER END ===== -->
+
+    <!-- ===== MAIN CONTENT START ===== -->
+    <!-- Django later: place this page content inside the content block of base.html -->
+    <main id="main-content" class="page-main">
+
+        <!-- ================= REGISTRATION FORM ================= -->
+        <div class="container">
+            <div class="form-card wide">
+                <div class="form-header">
+                    <div class="form-icon">F</div>
+                    <h1>Create Your Account</h1>
+                    <p>Join FindIt to report lost items and help return found ones.</p>
+                </div>
+
+                <!--
+                    Django later:
+                    Set action to the named URL 'register', change method to "post",
+                    and add the Django CSRF token as the first field inside the form.
+                    Password confirmation and username checks happen in Django.
+                -->
+                <form action="login.html" method="get">
+                    <div class="form-group">
+                        <label for="reg-fullname">Full Name <span class="required">*</span></label>
+                        <input class="form-control" type="text" id="reg-fullname" name="full_name"
+                               placeholder="e.g. Ayesha Rahman" autocomplete="name" minlength="3" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reg-username">Username <span class="required">*</span></label>
+                            <input class="form-control" type="text" id="reg-username" name="username"
+                                   placeholder="e.g. ayesha2024" autocomplete="username"
+                                   pattern="[A-Za-z0-9_]{4,20}"
+                                   title="Use 4 to 20 letters, numbers, or underscores only."
+                                   required>
+                            <small class="form-help">4–20 letters, numbers, or underscores.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reg-email">Email Address <span class="required">*</span></label>
+                            <input class="form-control" type="email" id="reg-email" name="email"
+                                   placeholder="e.g. ayesha@university.edu" autocomplete="email" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reg-password">Password <span class="required">*</span></label>
+                            <input class="form-control" type="password" id="reg-password" name="password"
+                                   placeholder="At least 8 characters" autocomplete="new-password"
+                                   minlength="8" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reg-confirm">Confirm Password <span class="required">*</span></label>
+                            <input class="form-control" type="password" id="reg-confirm" name="confirm_password"
+                                   placeholder="Repeat your password" autocomplete="new-password"
+                                   minlength="8" required>
+                            <small class="form-help">Django will check that both passwords match.</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label" for="reg-terms">
+                            <input type="checkbox" id="reg-terms" name="terms" required>
+                            I agree to use FindIt honestly and follow university rules.
+                        </label>
+                    </div>
+
+                    <button class="btn btn-primary btn-block" type="submit">Register</button>
+                </form>
+
+                <div class="form-footer">
+                    Already have an account? <a href="login.html">Log in here</a>
+                </div>
+
+                <div class="demo-note">
+                    <strong>Frontend preview</strong>
+                    This form checks input in the browser only. Account creation will be added with Django.
+                </div>
+            </div>
+        </div>
+
+    </main>
+    <!-- ===== MAIN CONTENT END ===== -->
+
+    <!-- ===== FOOTER START ===== -->
+    <!-- Django later: move this shared footer into templates/base.html -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a class="brand" href="index.html">
+                        <img src="images/logo.svg" alt="FindIt logo" width="42" height="42">
+                        <span class="brand-text">
+                            <span class="brand-name">Find<span>It</span></span>
+                            <span class="brand-tagline">UNIVERSITY LOST &amp; FOUND</span>
+                        </span>
+                    </a>
+                    <p>FindIt helps students, teachers, and staff reunite with lost belongings across campus. Report an item, search listings, and help return what matters.</p>
+                </div>
+                <div>
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="browse.html">Browse Items</a></li>
+                        <li><a href="my_reports.html">My Reports</a></li>
+                        <li><a href="login.html">Log In</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Report an Item</h3>
+                    <ul class="footer-links">
+                        <li><a href="report_lost.html">Report Lost Item</a></li>
+                        <li><a href="report_found.html">Report Found Item</a></li>
+                        <li><a href="browse.html?type=lost">Lost Items</a></li>
+                        <li><a href="browse.html?type=found">Found Items</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Campus Help Desk</h3>
+                    <p>Main Library, Ground Floor</p>
+                    <p>Email: help@findit.university.edu</p>
+                    <p>Phone: (01) 555-0142</p>
+                    <p>Monday – Friday, 9:00 AM – 5:00 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 FindIt &middot; University Lost and Found System. Built with HTML5 and CSS3.
+            </div>
+        </div>
+    </footer>
+    <!-- ===== FOOTER END ===== -->
+</body>
+</html>
