@@ -1,0 +1,9 @@
+﻿[build]
+  # Waxaan daabacaynaa kaliya frontend-ka FindIt (Django/backend waa gaar)
+  publish = \"FindIt\"
+
+# Bogagga ma jiraan -> u dir home page (badalka 404 fudud)
+[[redirects]]
+  from = \"/*\"
+  to = \"/index.html\"
+  status = 200

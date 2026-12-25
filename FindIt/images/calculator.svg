@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Scientific calculator">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef5ff"/>
+      <stop offset="1" stop-color="#dbeafe"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="400" cy="245" r="185" fill="#fff" opacity="0.55"/>
+  <ellipse cx="400" cy="440" rx="115" ry="18" fill="#93c5fd" opacity="0.4"/>
+
+  <!-- Case -->
+  <g transform="rotate(-6 400 250)">
+    <rect x="292" y="62" width="216" height="372" rx="26" fill="#0f172a"/>
+    <rect x="306" y="76" width="188" height="344" rx="16" fill="#1e293b"/>
+    <!-- Screen -->
+    <rect x="324" y="98" width="152" height="74" rx="8" fill="#93c5fd"/>
+    <text x="462" y="146" text-anchor="end" font-family="Consolas, monospace" font-size="30" font-weight="700" fill="#0f2f75">1842</text>
+    <!-- Button rows -->
+    <g fill="#475569">
+      <rect x="324" y="192" width="32" height="28" rx="6"/><rect x="366" y="192" width="32" height="28" rx="6"/><rect x="408" y="192" width="32" height="28" rx="6"/><rect x="450" y="192" width="26" height="28" rx="6" fill="#3b82f6"/>
+      <rect x="324" y="232" width="32" height="28" rx="6"/><rect x="366" y="232" width="32" height="28" rx="6"/><rect x="408" y="232" width="32" height="28" rx="6"/><rect x="450" y="232" width="26" height="28" rx="6" fill="#3b82f6"/>
+      <rect x="324" y="272" width="32" height="28" rx="6"/><rect x="366" y="272" width="32" height="28" rx="6"/><rect x="408" y="272" width="32" height="28" rx="6"/><rect x="450" y="272" width="26" height="28" rx="6" fill="#3b82f6"/>
+      <rect x="324" y="312" width="32" height="28" rx="6"/><rect x="366" y="312" width="32" height="28" rx="6"/><rect x="408" y="312" width="32" height="28" rx="6"/><rect x="450" y="312" width="26" height="68" rx="6" fill="#2563eb"/>
+      <rect x="324" y="352" width="74" height="28" rx="6"/><rect x="408" y="352" width="32" height="28" rx="6"/>
+    </g>
+  </g>
+</svg>

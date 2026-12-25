@@ -1,0 +1,39 @@
+﻿# Python / Django (keydso mustaqbalka, ha la daabicin)
+__pycache__/
+*.py[cod]
+*.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv/
+virtualenv/
+
+# Django
+*.log
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+local_settings.py
+
+# Sirta / passwords / keys (HA KU DARIN GITHUB)
+.env
+.env.*
+*.env
+*.pem
+*.key
+secrets.json
+config.local.*
+credentials.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Netlify local folder
+.netlify/
