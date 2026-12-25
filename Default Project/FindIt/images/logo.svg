@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="FindIt logo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d4ed8"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+  </defs>
+  <rect width="80" height="80" rx="20" fill="url(#g)"/>
+  <circle cx="36" cy="35" r="17" fill="none" stroke="#fff" stroke-width="6"/>
+  <circle cx="36" cy="35" r="6" fill="#93c5fd"/>
+  <path d="M48 47 L62 61" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+  <path d="M29 35 l5 5 9 -10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

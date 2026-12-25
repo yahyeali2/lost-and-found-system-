@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<!-- FindIt Item Details Page | Django later: this page will extend templates/base.html -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View full details, status, and approved contact information for a FindIt campus item.">
+    <title>Blue University Backpack | FindIt</title>
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- ===== HEADER START ===== -->
+    <!-- Django later: move this shared header into templates/base.html -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a class="brand" href="index.html" aria-label="FindIt home">
+                <img src="images/logo.svg" alt="FindIt logo" width="42" height="42">
+                <span class="brand-text">
+                    <span class="brand-name">Find<span>It</span></span>
+                    <span class="brand-tagline">UNIVERSITY LOST &amp; FOUND</span>
+                </span>
+            </a>
+
+            <!-- Pure HTML/CSS mobile menu toggle (no JavaScript) -->
+            <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open navigation menu">
+            <label for="nav-toggle" class="nav-toggle-btn">
+                <span></span><span></span><span></span>
+            </label>
+
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="browse.html" class="active" aria-current="page">Browse Items</a></li>
+                    <li><a href="report_lost.html">Report Lost</a></li>
+                    <li><a href="report_found.html">Report Found</a></li>
+                    <li><a href="my_reports.html">My Reports</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a class="btn btn-outline btn-sm" href="login.html">Log In</a>
+                    <a class="btn btn-primary btn-sm" href="register.html">Register</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- ===== HEADER END ===== -->
+
+    <!-- ===== MAIN CONTENT START ===== -->
+    <!-- Django later: place this page content inside the content block of base.html -->
+    <main id="main-content" class="page-main">
+
+        <!-- ================= PAGE HEADER ================= -->
+        <section class="page-header">
+            <div class="container">
+                <div class="breadcrumb"><a href="index.html">Home</a> / <a href="browse.html">Browse Items</a> / Item #FI-1024</div>
+                <h1>Item Details</h1>
+                <p>Check the description, status, and approved contact details before arranging a return.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+
+                <!-- ================= ITEM DETAILS GRID ================= -->
+                <!-- Django later: fill these values from the selected item in the database -->
+                <div class="details-grid">
+                    <div>
+                        <div class="details-image-card">
+                            <div class="badge-stack">
+                                <span class="badge badge-lost">Lost</span>
+                                <span class="status-badge status-open">Open</span>
+                            </div>
+                            <img src="images/backpack.svg" alt="Blue university backpack with a white front emblem">
+                        </div>
+
+                        <div class="info-card" style="margin-top: 20px;">
+                            <h1>Blue University Backpack</h1>
+                            <span class="category-pill">Bags</span>
+
+                            <div class="detail-list">
+                                <div>
+                                    <span>Report Type</span>
+                                    <strong>Lost Item</strong>
+                                </div>
+                                <div>
+                                    <span>Item Status</span>
+                                    <strong><span class="status-badge status-open">Open</span></strong>
+                                </div>
+                                <div>
+                                    <span>Category</span>
+                                    <strong>Bags</strong>
+                                </div>
+                                <div>
+                                    <span>Report ID</span>
+                                    <strong>#FI-1024</strong>
+                                </div>
+                                <div>
+                                    <span>Location</span>
+                                    <strong>Main Library, 2nd Floor</strong>
+                                </div>
+                                <div>
+                                    <span>Date Lost</span>
+                                    <strong>December 18, 2026</strong>
+                                </div>
+                            </div>
+
+                            <div class="description-box">
+                                <h2>Item Description</h2>
+                                <p>A navy blue backpack with a small white logo on the front pocket. Inside were two notebooks, a phone charger, and a silver water bottle. I left it near the study desks on the second floor of the Main Library around 4:00 PM. If you have seen it, please get in touch through the approved contact details shown on this page.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <!-- Approved contact information only -->
+                        <div class="contact-card">
+                            <h2>Approved Contact Information</h2>
+                            <p class="contact-note">These details were reviewed by the FindIt team. Please be respectful and meet only in a public campus area.</p>
+
+                            <div class="contact-row">
+                                <span>Email Address</span>
+                                <a href="mailto:ayesha.rahman@university.edu">ayesha.rahman@university.edu</a>
+                            </div>
+
+                            <div class="contact-row">
+                                <span>Phone Number</span>
+                                <a href="tel:+15550198">+1 555 0198</a>
+                            </div>
+
+                            <div class="contact-row">
+                                <span>Preferred Pickup Location</span>
+                                <strong>Main Library Help Desk, Ground Floor</strong>
+                            </div>
+                        </div>
+
+                        <div class="side-card">
+                            <h2>How to Claim or Return</h2>
+                            <ul class="safety-list">
+                                <li>Contact the reporter using the approved email or phone number.</li>
+                                <li>Describe something unique inside the item to confirm ownership.</li>
+                                <li>Meet at the pickup location or the Campus Help Desk.</li>
+                                <li>Ask the help desk to update the status to Claimed or Resolved.</li>
+                            </ul>
+                        </div>
+
+                        <div class="side-card">
+                            <h2>Stay Safe</h2>
+                            <p>Never share passwords, full student ID numbers, or bank details. FindIt staff will never ask for money to return an item.</p>
+                            <a class="btn btn-primary btn-block" href="mailto:ayesha.rahman@university.edu">Contact Reporter</a>
+                        </div>
+
+                        <a class="btn btn-outline btn-block" href="browse.html">&larr; Back to Browse Items</a>
+                    </div>
+                </div>
+
+                <!-- ================= SIMILAR ITEMS ================= -->
+                <div style="margin-top: 56px;">
+                    <div class="section-header">
+                        <span class="eyebrow">More Listings</span>
+                        <h2 class="section-title">Other Recent Items</h2>
+                    </div>
+
+                    <div class="card-grid three">
+                        <article class="item-card">
+                            <div class="item-image">
+                                <div class="badge-stack">
+                                    <span class="badge badge-found">Found</span>
+                                    <span class="status-badge status-open">Open</span>
+                                </div>
+                                <img src="images/headphones.svg" alt="Black wireless headphones">
+                            </div>
+                            <div class="item-card-body">
+                                <span class="category-pill">Electronics</span>
+                                <h3>Wireless Headphones</h3>
+                                <p class="item-meta"><strong>Location:</strong> Engineering Hall B</p>
+                                <div class="item-card-footer">
+                                    <span class="date">ID #FI-1025</span>
+                                    <a class="details-link" href="item_details.html">View Details &rarr;</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="item-card">
+                            <div class="item-image">
+                                <div class="badge-stack">
+                                    <span class="badge badge-lost">Lost</span>
+                                    <span class="status-badge status-open">Open</span>
+                                </div>
+                                <img src="images/calculator.svg" alt="Black scientific calculator">
+                            </div>
+                            <div class="item-card-body">
+                                <span class="category-pill">Electronics</span>
+                                <h3>Graphing Calculator</h3>
+                                <p class="item-meta"><strong>Location:</strong> Science Building, Room 204</p>
+                                <div class="item-card-footer">
+                                    <span class="date">ID #FI-1021</span>
+                                    <a class="details-link" href="item_details.html">View Details &rarr;</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="item-card">
+                            <div class="item-image">
+                                <div class="badge-stack">
+                                    <span class="badge badge-found">Found</span>
+                                    <span class="status-badge status-claimed">Claimed</span>
+                                </div>
+                                <img src="images/notebook.svg" alt="Blue calculus notebook">
+                            </div>
+                            <div class="item-card-body">
+                                <span class="category-pill">Books &amp; Notes</span>
+                                <h3>Calculus II Notebook</h3>
+                                <p class="item-meta"><strong>Location:</strong> Admin Block, Reception</p>
+                                <div class="item-card-footer">
+                                    <span class="date">ID #FI-1027</span>
+                                    <a class="details-link" href="item_details.html">View Details &rarr;</a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 32px;">
+                    <a class="btn btn-primary" href="browse.html">Back to Browse Items</a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+    <!-- ===== MAIN CONTENT END ===== -->
+
+    <!-- ===== FOOTER START ===== -->
+    <!-- Django later: move this shared footer into templates/base.html -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a class="brand" href="index.html">
+                        <img src="images/logo.svg" alt="FindIt logo" width="42" height="42">
+                        <span class="brand-text">
+                            <span class="brand-name">Find<span>It</span></span>
+                            <span class="brand-tagline">UNIVERSITY LOST &amp; FOUND</span>
+                        </span>
+                    </a>
+                    <p>FindIt helps students, teachers, and staff reunite with lost belongings across campus. Report an item, search listings, and help return what matters.</p>
+                </div>
+                <div>
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="browse.html">Browse Items</a></li>
+                        <li><a href="my_reports.html">My Reports</a></li>
+                        <li><a href="login.html">Log In</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Report an Item</h3>
+                    <ul class="footer-links">
+                        <li><a href="report_lost.html">Report Lost Item</a></li>
+                        <li><a href="report_found.html">Report Found Item</a></li>
+                        <li><a href="browse.html?type=lost">Lost Items</a></li>
+                        <li><a href="browse.html?type=found">Found Items</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Campus Help Desk</h3>
+                    <p>Main Library, Ground Floor</p>
+                    <p>Email: help@findit.university.edu</p>
+                    <p>Phone: (01) 555-0142</p>
+                    <p>Monday – Friday, 9:00 AM – 5:00 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 FindIt &middot; University Lost and Found System. Built with HTML5 and CSS3.
+            </div>
+        </div>
+    </footer>
+    <!-- ===== FOOTER END ===== -->
+</body>
+</html>
