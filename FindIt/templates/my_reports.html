@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Reports | FindIt{% endblock %}
+
+{% block meta_description %}View, edit, or delete your lost and found reports on FindIt.{% endblock %}
+
+{% block content %}
+
+        <!-- ================= PAGE HEADER ================= -->
+        <section class="page-header">
+            <div class="container">
+                <div class="breadcrumb"><a href="{% url 'home' %}">Home</a> / My Reports</div>
+                <h1>My Reports</h1>
+                <p>Track your lost and found reports, check their status, and update or remove them.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+
+                <!-- ================= SUMMARY ================= -->
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <strong>{{ total_count }}</strong>
+                        <span>Total Reports</span>
+                    </div>
+                    <div class="summary-card">
+                        <strong>{{ open_count }}</strong>
+                        <span>Open</span>
+                    </div>
+                    <div class="summary-card">
+                        <strong>{{ claimed_count }}</strong>
+                        <span>Claimed</span>
+                    </div>
+                    <div class="summary-card">
+                        <strong>{{ resolved_count }}</strong>
+                        <span>Resolved</span>
+                    </div>
+                </div>
+
+                <!-- ================= FILTER TABS ================= -->
+                <div class="tab-bar">
+                    <a href="{% url 'my_reports' %}" class="{% if not selected_type and not selected_status %}active{% endif %}">All Reports</a>
+                    <a href="{% url 'my_reports' %}?type=Lost">Lost</a>
+                    <a href="{% url 'my_reports' %}?type=Found">Found</a>
+                    <a href="{% url 'my_reports' %}?status=Open">Open</a>
+                    <a href="{% url 'my_reports' %}?status=Claimed">Claimed</a>
+                    <a href="{% url 'my_reports' %}?status=Resolved">Resolved</a>
+                </div>
+
+                <div class="results-bar">
+                    <div>
+                        <h2>Your Reported Items</h2>
+                        <p>Each item shows its report type and current status.</p>
+                    </div>
+                    <div class="btn-group">
+                        <a class="btn btn-primary btn-sm" href="{% url 'report_lost' %}">Report Lost</a>
+                        <a class="btn btn-outline btn-sm" href="{% url 'report_found' %}">Report Found</a>
+                    </div>
+                </div>
+
+                <!-- ================= REPORT LIST ================= -->
+                <div class="report-list">
+                    {% for report in reports %}
+                    <article class="report-row">
+                        {% if report.image %}
+                            <img class="report-thumb" src="{{ report.image.url }}" alt="{{ report.item_name }}">
+                        {% else %}
+                            <img class="report-thumb" src="{% static 'images/backpack.svg' %}" alt="{{ report.item_name }}">
+                        {% endif %}
+                        <div class="report-info">
+                            <h3>{{ report.item_name }}</h3>
+                            <p><strong>Category:</strong> {{ report.category.category_name }} &middot; <strong>Location:</strong> {{ report.location }} &middot; <strong>{{ report.display_date_label }}:</strong> {{ report.display_date|date:"M d, Y" }}</p>
+                            <p><strong>Report ID:</strong> #{{ report.pk }}</p>
+                        </div>
+                        <div class="report-status">
+                            <div class="badge-stack">
+                                <span class="badge badge-{{ report.report_type|lower }}">{{ report.report_type }}</span>
+                                <span class="status-badge status-{{ report.status|lower }}">{{ report.status }}</span>
+                            </div>
+                            <form class="status-form" action="{% url 'update_item_status' report.pk %}" method="post">
+                                {% csrf_token %}
+                                <label class="visually-hidden-label" for="status-{{ report.pk }}">Status for {{ report.item_name }}</label>
+                                <select class="form-control status-select" id="status-{{ report.pk }}" name="status">
+                                    {% for value, label in report.STATUS_CHOICES %}
+                                        <option value="{{ value }}" {% if report.status == value %}selected{% endif %}>{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                                <button class="btn btn-outline btn-sm" type="submit">Update</button>
+                            </form>
+                            <div class="report-actions">
+                                <a class="btn btn-outline btn-sm" href="{% url 'item_detail' report.pk %}">View Details</a>
+                                <a class="btn btn-primary btn-sm" href="{% url 'edit_item' report.pk %}">Edit</a>
+                                <a class="btn btn-danger btn-sm" href="{% url 'delete_confirm' report.pk %}">Delete</a>
+                            </div>
+                        </div>
+                    </article>
+                    {% empty %}
+                    <div class="empty-state">
+                        <h3>No reports found</h3>
+                        <p>You have not submitted any reports yet, or no reports match this filter.</p>
+                        <a class="btn btn-primary btn-sm" href="{% url 'report_lost' %}">Report a Lost Item</a>
+                    </div>
+                    {% endfor %}
+                </div>
+
+
+
+            </div>
+        </section>
+{% endblock %}

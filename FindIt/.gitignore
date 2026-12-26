@@ -1,0 +1,25 @@
+# Local database (created by migrate)
+db.sqlite3
+db.sqlite3-journal
+
+# Uploaded user images (private / runtime data)
+media/
+
+# Collected static files for production
+staticfiles/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Secrets / private files
+.env
+.env.*
+*.pem
+*.key
+secrets.json

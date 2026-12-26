@@ -1,0 +1,121 @@
+{% load static %}
+<!DOCTYPE html>
+<!-- FindIt base template | Shared layout for all pages (Django template inheritance) -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{% block meta_description %}FindIt helps university students and staff report and recover lost and found items.{% endblock %}">
+    <title>{% block title %}FindIt{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/logo.svg' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- ===== HEADER START ===== -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a class="brand" href="{% url 'home' %}" aria-label="FindIt home">
+                <img src="{% static 'images/logo.svg' %}" alt="FindIt logo" width="42" height="42">
+                <span class="brand-text">
+                    <span class="brand-name">Find<span>It</span></span>
+                    <span class="brand-tagline">UNIVERSITY LOST &amp; FOUND</span>
+                </span>
+            </a>
+
+            <!-- Pure HTML/CSS mobile menu toggle (no JavaScript) -->
+            <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open navigation menu">
+            <label for="nav-toggle" class="nav-toggle-btn">
+                <span></span><span></span><span></span>
+            </label>
+
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="{% url 'home' %}" class="{% if nav_active == 'home' %}active{% endif %}" {% if nav_active == 'home' %}aria-current="page"{% endif %}>Home</a></li>
+                    <li><a href="{% url 'browse_items' %}" class="{% if nav_active == 'browse' %}active{% endif %}" {% if nav_active == 'browse' %}aria-current="page"{% endif %}>Browse Items</a></li>
+                    <li><a href="{% url 'report_lost' %}" class="{% if nav_active == 'report_lost' %}active{% endif %}" {% if nav_active == 'report_lost' %}aria-current="page"{% endif %}>Report Lost</a></li>
+                    <li><a href="{% url 'report_found' %}" class="{% if nav_active == 'report_found' %}active{% endif %}" {% if nav_active == 'report_found' %}aria-current="page"{% endif %}>Report Found</a></li>
+                    <li><a href="{% url 'my_reports' %}" class="{% if nav_active == 'my_reports' %}active{% endif %}" {% if nav_active == 'my_reports' %}aria-current="page"{% endif %}>My Reports</a></li>
+                </ul>
+                <div class="nav-actions">
+                    {% if user.is_authenticated %}
+                        <span class="btn btn-outline btn-sm" style="cursor:default;">Hi, {{ user.first_name|default:user.username }}</span>
+                        <form class="inline-logout" action="{% url 'logout' %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-primary btn-sm">Log Out</button>
+                        </form>
+                    {% else %}
+                        <a class="btn btn-outline btn-sm" href="{% url 'login' %}" {% if nav_active == 'login' %}aria-current="page" style="background: var(--primary-soft); color: var(--primary-dark);"{% endif %}>Log In</a>
+                        <a class="btn btn-primary btn-sm" href="{% url 'register' %}">Register</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- ===== HEADER END ===== -->
+
+    <!-- ===== MAIN CONTENT START ===== -->
+    <main id="main-content" class="page-main">
+        {% if messages %}
+        <div class="container">
+            <div class="alert-messages" aria-live="polite">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+    <!-- ===== MAIN CONTENT END ===== -->
+
+    <!-- ===== FOOTER START ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a class="brand" href="{% url 'home' %}">
+                        <img src="{% static 'images/logo.svg' %}" alt="FindIt logo" width="42" height="42">
+                        <span class="brand-text">
+                            <span class="brand-name">Find<span>It</span></span>
+                            <span class="brand-tagline">UNIVERSITY LOST &amp; FOUND</span>
+                        </span>
+                    </a>
+                    <p>FindIt helps students, teachers, and staff reunite with lost belongings across campus. Report an item, search listings, and help return what matters.</p>
+                </div>
+                <div>
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'home' %}">Home</a></li>
+                        <li><a href="{% url 'browse_items' %}">Browse Items</a></li>
+                        <li><a href="{% url 'my_reports' %}">My Reports</a></li>
+                        <li><a href="{% url 'login' %}">Log In</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Report an Item</h3>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'report_lost' %}">Report Lost Item</a></li>
+                        <li><a href="{% url 'report_found' %}">Report Found Item</a></li>
+                        <li><a href="{% url 'browse_items' %}?type=Lost">Lost Items</a></li>
+                        <li><a href="{% url 'browse_items' %}?type=Found">Found Items</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Campus Help Desk</h3>
+                    <p>Main Library, Ground Floor</p>
+                    <p>Email: help@findit.university.edu</p>
+                    <p>Phone: (01) 555-0142</p>
+                    <p>Monday – Friday, 9:00 AM – 5:00 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 FindIt &middot; University Lost and Found System. Built with HTML5 and CSS3.
+            </div>
+        </div>
+    </footer>
+    <!-- ===== FOOTER END ===== -->
+</body>
+</html>

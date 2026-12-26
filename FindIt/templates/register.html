@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Register | FindIt{% endblock %}
+
+{% block meta_description %}Create a FindIt account to report and manage lost and found items.{% endblock %}
+
+{% block content %}
+
+        <!-- ================= REGISTRATION FORM ================= -->
+        <div class="container">
+            <div class="form-card wide">
+                <div class="form-header">
+                    <div class="form-icon">F</div>
+                    <h1>Create Your Account</h1>
+                    <p>Join FindIt to report lost items and help return found ones.</p>
+                </div>
+
+                <form action="{% url 'register' %}" method="post">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="reg-fullname">Full Name <span class="required">*</span></label>
+                        <input class="form-control" type="text" id="reg-fullname" name="full_name" value="{{ form.full_name.value|default:'' }}"
+                               placeholder="e.g. Ayesha Rahman" autocomplete="name" minlength="3" required>
+                            {% if form.full_name.errors %}<ul class="field-errors">{% for error in form.full_name.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reg-username">Username <span class="required">*</span></label>
+                            <input class="form-control" type="text" id="reg-username" name="username" value="{{ form.username.value|default:'' }}"
+                                   placeholder="e.g. ayesha2024" autocomplete="username"
+                                   pattern="[A-Za-z0-9_]{4,20}"
+                                   title="Use 4 to 20 letters, numbers, or underscores only."
+                                   required>
+                            {% if form.username.errors %}<ul class="field-errors">{% for error in form.username.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+                            <small class="form-help">4–20 letters, numbers, or underscores.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reg-email">Email Address <span class="required">*</span></label>
+                            <input class="form-control" type="email" id="reg-email" name="email" value="{{ form.email.value|default:'' }}"
+                                   placeholder="e.g. ayesha@university.edu" autocomplete="email" required>
+                            {% if form.email.errors %}<ul class="field-errors">{% for error in form.email.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reg-password">Password <span class="required">*</span></label>
+                            <input class="form-control" type="password" id="reg-password" name="password"
+                                   placeholder="At least 8 characters" autocomplete="new-password"
+                                   minlength="8" required>
+                            {% if form.password1.errors %}<ul class="field-errors">{% for error in form.password1.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reg-confirm">Confirm Password <span class="required">*</span></label>
+                            <input class="form-control" type="password" id="reg-confirm" name="confirm_password"
+                                   placeholder="Repeat your password" autocomplete="new-password"
+                                   minlength="8" required>
+                            {% if form.password2.errors %}<ul class="field-errors">{% for error in form.password2.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+                            <small class="form-help">Django will check that both passwords match.</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label" for="reg-terms">
+                            <input type="checkbox" id="reg-terms" name="terms" {% if form.terms.value %}checked{% endif %} required>
+                            I agree to use FindIt honestly and follow university rules.
+                        </label>
+                    </div>
+                    {% if form.terms.errors %}<ul class="field-errors">{% for error in form.terms.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+
+                    {% if form.non_field_errors %}<ul class="field-errors">{% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+                    <button class="btn btn-primary btn-block" type="submit">Register</button>
+                </form>
+
+                <div class="form-footer">
+                    Already have an account? <a href="{% url 'login' %}">Log in here</a>
+                </div>
+
+
+            </div>
+        </div>
+{% endblock %}

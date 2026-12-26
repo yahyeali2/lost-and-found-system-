@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<!-- FindIt My Reports Page | Django later: this page will extend templates/base.html -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View, edit, or delete your lost and found reports on FindIt.">
+    <title>My Reports | FindIt</title>
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- ===== HEADER START ===== -->
+    <!-- Django later: move this shared header into templates/base.html -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a class="brand" href="index.html" aria-label="FindIt home">
+                <img src="images/logo.svg" alt="FindIt logo" width="42" height="42">
+                <span class="brand-text">
+                    <span class="brand-name">Find<span>It</span></span>
+                    <span class="brand-tagline">UNIVERSITY LOST &amp; FOUND</span>
+                </span>
+            </a>
+
+            <!-- Pure HTML/CSS mobile menu toggle (no JavaScript) -->
+            <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open navigation menu">
+            <label for="nav-toggle" class="nav-toggle-btn">
+                <span></span><span></span><span></span>
+            </label>
+
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="browse.html">Browse Items</a></li>
+                    <li><a href="report_lost.html">Report Lost</a></li>
+                    <li><a href="report_found.html">Report Found</a></li>
+                    <li><a href="my_reports.html" class="active" aria-current="page">My Reports</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a class="btn btn-outline btn-sm" href="login.html">Log In</a>
+                    <a class="btn btn-primary btn-sm" href="register.html">Register</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- ===== HEADER END ===== -->
+
+    <!-- ===== MAIN CONTENT START ===== -->
+    <!-- Django later: place this page content inside the content block of base.html -->
+    <main id="main-content" class="page-main">
+
+        <!-- ================= PAGE HEADER ================= -->
+        <section class="page-header">
+            <div class="container">
+                <div class="breadcrumb"><a href="index.html">Home</a> / My Reports</div>
+                <h1>My Reports</h1>
+                <p>Track your lost and found reports, check their status, and update or remove them.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+
+                <!-- ================= SUMMARY ================= -->
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <strong>4</strong>
+                        <span>Total Reports</span>
+                    </div>
+                    <div class="summary-card">
+                        <strong>2</strong>
+                        <span>Open</span>
+                    </div>
+                    <div class="summary-card">
+                        <strong>1</strong>
+                        <span>Claimed</span>
+                    </div>
+                    <div class="summary-card">
+                        <strong>1</strong>
+                        <span>Resolved</span>
+                    </div>
+                </div>
+
+                <!-- ================= FILTER TABS ================= -->
+                <!-- Django later: filter the logged-in user's reports with query parameters -->
+                <div class="tab-bar">
+                    <a href="my_reports.html" class="active">All Reports</a>
+                    <a href="my_reports.html?type=lost">Lost</a>
+                    <a href="my_reports.html?type=found">Found</a>
+                    <a href="my_reports.html?status=open">Open</a>
+                    <a href="my_reports.html?status=claimed">Claimed</a>
+                    <a href="my_reports.html?status=resolved">Resolved</a>
+                </div>
+
+                <div class="results-bar">
+                    <div>
+                        <h2>Your Reported Items</h2>
+                        <p>Each item shows its report type and current status.</p>
+                    </div>
+                    <div class="btn-group">
+                        <a class="btn btn-primary btn-sm" href="report_lost.html">Report Lost</a>
+                        <a class="btn btn-outline btn-sm" href="report_found.html">Report Found</a>
+                    </div>
+                </div>
+
+                <!-- ================= REPORT LIST ================= -->
+                <!-- Django later: replace these sample rows with a loop over the user's reports -->
+                <div class="report-list">
+
+                    <!-- Report 1 -->
+                    <article class="report-row">
+                        <img class="report-thumb" src="images/backpack.svg" alt="Blue university backpack">
+                        <div class="report-info">
+                            <h3>Blue University Backpack</h3>
+                            <p><strong>Category:</strong> Bags &middot; <strong>Location:</strong> Main Library, 2nd Floor &middot; <strong>Date:</strong> Dec 18, 2026</p>
+                            <p><strong>Report ID:</strong> #FI-1024</p>
+                        </div>
+                        <div class="report-status">
+                            <div class="badge-stack">
+                                <span class="badge badge-lost">Lost</span>
+                                <span class="status-badge status-open">Open</span>
+                            </div>
+                            <div class="report-actions">
+                                <a class="btn btn-outline btn-sm" href="item_details.html">View Details</a>
+                                <!-- Django later: link to the edit view for this item's ID -->
+                                <a class="btn btn-primary btn-sm" href="report_lost.html?edit=1024">Edit</a>
+                                <!-- Django later: use a POST form with the Django CSRF token to delete -->
+                                <form class="inline-form" action="my_reports.html" method="post">
+                                    <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Report 2 -->
+                    <article class="report-row">
+                        <img class="report-thumb" src="images/headphones.svg" alt="Black wireless headphones">
+                        <div class="report-info">
+                            <h3>Wireless Headphones</h3>
+                            <p><strong>Category:</strong> Electronics &middot; <strong>Location:</strong> Engineering Hall B &middot; <strong>Date:</strong> Dec 19, 2026</p>
+                            <p><strong>Report ID:</strong> #FI-1025</p>
+                        </div>
+                        <div class="report-status">
+                            <div class="badge-stack">
+                                <span class="badge badge-found">Found</span>
+                                <span class="status-badge status-open">Open</span>
+                            </div>
+                            <div class="report-actions">
+                                <a class="btn btn-outline btn-sm" href="item_details.html">View Details</a>
+                                <a class="btn btn-primary btn-sm" href="report_found.html?edit=1025">Edit</a>
+                                <form class="inline-form" action="my_reports.html" method="post">
+                                    <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Report 3 -->
+                    <article class="report-row">
+                        <img class="report-thumb" src="images/calculator.svg" alt="Black scientific calculator">
+                        <div class="report-info">
+                            <h3>Graphing Calculator</h3>
+                            <p><strong>Category:</strong> Electronics &middot; <strong>Location:</strong> Science Building, Room 204 &middot; <strong>Date:</strong> Dec 15, 2026</p>
+                            <p><strong>Report ID:</strong> #FI-1021</p>
+                        </div>
+                        <div class="report-status">
+                            <div class="badge-stack">
+                                <span class="badge badge-lost">Lost</span>
+                                <span class="status-badge status-claimed">Claimed</span>
+                            </div>
+                            <div class="report-actions">
+                                <a class="btn btn-outline btn-sm" href="item_details.html">View Details</a>
+                                <a class="btn btn-primary btn-sm" href="report_lost.html?edit=1021">Edit</a>
+                                <form class="inline-form" action="my_reports.html" method="post">
+                                    <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Report 4 -->
+                    <article class="report-row">
+                        <img class="report-thumb" src="images/water-bottle.svg" alt="Stainless steel water bottle">
+                        <div class="report-info">
+                            <h3>Stainless Steel Water Bottle</h3>
+                            <p><strong>Category:</strong> Personal Items &middot; <strong>Location:</strong> Sports Complex &middot; <strong>Date:</strong> Dec 16, 2026</p>
+                            <p><strong>Report ID:</strong> #FI-1022</p>
+                        </div>
+                        <div class="report-status">
+                            <div class="badge-stack">
+                                <span class="badge badge-lost">Lost</span>
+                                <span class="status-badge status-resolved">Resolved</span>
+                            </div>
+                            <div class="report-actions">
+                                <a class="btn btn-outline btn-sm" href="item_details.html">View Details</a>
+                                <a class="btn btn-primary btn-sm" href="report_lost.html?edit=1022">Edit</a>
+                                <form class="inline-form" action="my_reports.html" method="post">
+                                    <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="empty-note">
+                    Edit and delete buttons are frontend placeholders. Django will load the user's reports and handle editing and deleting safely.
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+    <!-- ===== MAIN CONTENT END ===== -->
+
+    <!-- ===== FOOTER START ===== -->
+    <!-- Django later: move this shared footer into templates/base.html -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a class="brand" href="index.html">
+                        <img src="images/logo.svg" alt="FindIt logo" width="42" height="42">
+                        <span class="brand-text">
+                            <span class="brand-name">Find<span>It</span></span>
+                            <span class="brand-tagline">UNIVERSITY LOST &amp; FOUND</span>
+                        </span>
+                    </a>
+                    <p>FindIt helps students, teachers, and staff reunite with lost belongings across campus. Report an item, search listings, and help return what matters.</p>
+                </div>
+                <div>
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="browse.html">Browse Items</a></li>
+                        <li><a href="my_reports.html">My Reports</a></li>
+                        <li><a href="login.html">Log In</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Report an Item</h3>
+                    <ul class="footer-links">
+                        <li><a href="report_lost.html">Report Lost Item</a></li>
+                        <li><a href="report_found.html">Report Found Item</a></li>
+                        <li><a href="browse.html?type=lost">Lost Items</a></li>
+                        <li><a href="browse.html?type=found">Found Items</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Campus Help Desk</h3>
+                    <p>Main Library, Ground Floor</p>
+                    <p>Email: help@findit.university.edu</p>
+                    <p>Phone: (01) 555-0142</p>
+                    <p>Monday – Friday, 9:00 AM – 5:00 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 FindIt &middot; University Lost and Found System. Built with HTML5 and CSS3.
+            </div>
+        </div>
+    </footer>
+    <!-- ===== FOOTER END ===== -->
+</body>
+</html>

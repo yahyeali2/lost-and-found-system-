@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Report Lost Item | FindIt{% endblock %}
+
+{% block meta_description %}Report a lost or found item on campus.{% endblock %}
+
+{% block content %}
+
+        <!-- ================= PAGE HEADER ================= -->
+        <section class="page-header">
+            <div class="container">
+                <div class="breadcrumb"><a href="{% url 'home' %}">Home</a> / Report Lost Item</div>
+                {% if mode == "edit" %}<h1>Edit Your Lost Report</h1>{% else %}<h1>Report a Lost Item</h1>{% endif %}
+                <p>Tell us what you lost and where. The more details you give, the easier it is to match your item.</p>
+            </div>
+        </section>
+
+        <!-- ================= REPORT LOST FORM ================= -->
+        <div class="container">
+            <div class="form-card wide">
+                <div class="form-header">
+                    <span class="badge badge-lost">Lost Report</span>
+                    <h1>Item Details</h1>
+                    <p>Fields marked with <span class="required">*</span> are required.</p>
+                </div>
+
+                <form action="{% if mode == 'edit' %}{% url 'edit_item' item.pk %}{% else %}{% url 'report_lost' %}{% endif %}" method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="lost-name">Item Name <span class="required">*</span></label>
+                            <input class="form-control" type="text" id="lost-name" name="item_name"{% if form.item_name.value %} value="{{ form.item_name.value }}"{% endif %}
+                                   placeholder="e.g. Blue University Backpack" minlength="3" required>
+                            {% if form.item_name.errors %}<ul class="field-errors">{% for error in form.item_name.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lost-category">Item Category <span class="required">*</span></label>
+                            {% if form.category.errors %}<ul class="field-errors">{% for error in form.category.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+                            <select class="form-control" id="lost-category" name="category" required>
+                                <option value="">Select a category</option>
+                                {% for cat in categories %}
+                                <option value="{{ cat.pk }}" {% if form.category.value|stringformat:'s' == cat.pk|stringformat:'s' %}selected{% endif %}>{{ cat.category_name }}</option>
+                                {% endfor %}
+                                </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="lost-location">Location Where the Item Was Lost <span class="required">*</span></label>
+                            <input class="form-control" type="text" id="lost-location" name="location"{% if form.location.value %} value="{{ form.location.value }}"{% endif %}
+                                   placeholder="e.g. Main Library, 2nd Floor" required>
+                            {% if form.location.errors %}<ul class="field-errors">{% for error in form.location.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lost-date">Date Lost <span class="required">*</span></label>
+                            <input class="form-control" type="date" id="lost-date" name="date_lost"{% if form.date_lost.value %} value="{{ form.date_lost.value }}"{% endif %} required>
+                            {% if form.date_lost.errors %}<ul class="field-errors">{% for error in form.date_lost.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lost-description">Item Description <span class="required">*</span></label>
+                        <textarea class="form-control" id="lost-description" name="description"
+                                  placeholder="Describe the colour, brand, size, and anything inside or attached to the item..."
+                                  minlength="15" required>{{ form.description.value|default:'' }}</textarea>
+                        {% if form.description.errors %}<ul class="field-errors">{% for error in form.description.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+                        <small class="form-help">Write at least 15 characters. Do not share private information like passwords or full ID numbers.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lost-image">Item Image</label>
+                        <input class="form-control" type="file" id="lost-image" name="image"
+                               accept="image/jpeg, image/png, image/webp">
+                            {% if form.image.errors %}<ul class="field-errors">{% for error in form.image.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+                        <small class="form-help">Optional. JPG, JPEG, PNG, or WebP (max 5 MB). SVG files are not allowed.</small>
+                    </div>
+
+                    <fieldset class="form-section">
+                        <legend>Contact Information</legend>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="lost-phone">Phone Number <span class="required">*</span></label>
+                                <input class="form-control" type="tel" id="lost-phone" name="phone"{% if form.phone.value %} value="{{ form.phone.value }}"{% endif %}
+                                       placeholder="e.g. +1 555 0198" autocomplete="tel"
+                                       pattern="[0-9+() -]{7,20}"
+                                       title="Enter a valid phone number with 7 to 20 digits or symbols."
+                                       required>
+                            {% if form.phone.errors %}<ul class="field-errors">{% for error in form.phone.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+                            </div>
+
+                            <div class="form-group">
+                                <label for="lost-email">Email Address <span class="required">*</span></label>
+                                <input class="form-control" type="email" id="lost-email" name="email"{% if form.email.value %} value="{{ form.email.value }}"{% endif %}
+                                       placeholder="e.g. ayesha@university.edu" autocomplete="email" required>
+                            {% if form.email.errors %}<ul class="field-errors">{% for error in form.email.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lost-pickup">Preferred Pickup Location (Optional)</label>
+                            <input class="form-control" type="text" id="lost-pickup" name="pickup_location"{% if form.pickup_location.value %} value="{{ form.pickup_location.value }}"{% endif %}
+                                   placeholder="e.g. Main Library Help Desk">
+                            {% if form.pickup_location.errors %}<ul class="field-errors">{% for error in form.pickup_location.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+                            <small class="form-help">Where would you like to collect the item if it is found? Only approved contact details appear on the item page.</small>
+                        </div>
+                    </fieldset>
+
+
+                        <div class="form-group">
+                            <label class="checkbox-label" for="contact-consent">
+                                <input type="checkbox" id="contact-consent" name="contact_consent"
+                                       {% if form.contact_consent.value %}checked{% endif %}>
+                                I agree to show my approved contact details publicly on this item page.
+                            </label>
+                            {% if form.contact_consent.errors %}<ul class="field-errors">{% for error in form.contact_consent.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+                            <small class="form-help">If you leave this unchecked, your phone, email, and pickup location stay private and visitors contact the Campus Help Desk instead.</small>
+                        </div>
+
+                    {% if form.non_field_errors %}<ul class="field-errors">{% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+                    <div class="btn-group">
+                        <button class="btn btn-primary" type="submit">{% if mode == "edit" %}Save Changes{% else %}Submit Lost Report{% endif %}</button>
+                        <a class="btn btn-outline" href="{% url 'browse_items' %}">Cancel</a>
+                    </div>
+                </form>
+
+
+            </div>
+        </div>
+{% endblock %}

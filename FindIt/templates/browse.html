@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Browse Items | FindIt{% endblock %}
+
+{% block meta_description %}Browse lost and found campus items with search and filters.{% endblock %}
+
+{% block content %}
+
+        <!-- ================= PAGE HEADER ================= -->
+        <section class="page-header">
+            <div class="container">
+                <div class="breadcrumb"><a href="{% url 'home' %}">Home</a> / Browse Items</div>
+                <h1>Browse Lost &amp; Found Items</h1>
+                <p>Search campus listings by name, category, report type, or current item status.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+
+                <!-- ================= SEARCH AND FILTERS ================= -->
+                <div class="filter-panel">
+                    <form class="filter-form" action="{% url 'browse_items' %}" method="get" role="search">
+                        <div class="form-group">
+                            <label for="filter-q">Search Items</label>
+                            <input class="form-control" type="search" id="filter-q" name="q"
+                                   value="{{ query }}" placeholder="Search by item name, category, or place...">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="filter-category">Category</label>
+                            <select class="form-control" id="filter-category" name="category">
+                                <option value="">All categories</option>
+                                {% for cat in categories %}
+                                <option value="{{ cat.category_name }}" {% if selected_category == cat.category_name %}selected{% endif %}>{{ cat.category_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="filter-type">Report Type</label>
+                            <select class="form-control" id="filter-type" name="type">
+                                <option value="">All types</option>
+                                <option value="Lost" {% if selected_type == "Lost" %}selected{% endif %}>Lost</option>
+                                <option value="Found" {% if selected_type == "Found" %}selected{% endif %}>Found</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="filter-status">Item Status</label>
+                            <select class="form-control" id="filter-status" name="status">
+                                <option value="">All statuses</option>
+                                <option value="Open" {% if selected_status == "Open" %}selected{% endif %}>Open</option>
+                                <option value="Claimed" {% if selected_status == "Claimed" %}selected{% endif %}>Claimed</option>
+                                <option value="Resolved" {% if selected_status == "Resolved" %}selected{% endif %}>Resolved</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-actions">
+                            <button class="btn btn-primary" type="submit">Apply</button>
+                            <a class="btn btn-outline" href="{% url 'browse_items' %}">Clear</a>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="results-bar">
+                    <div>
+                        <h2>All Reported Items</h2>
+                        <p>Showing {{ total_count }} reported item{{ total_count|pluralize }} &middot; Lost or Found badge + current status badge</p>
+                    </div>
+                    <a class="btn btn-outline btn-sm" href="{% url 'report_lost' %}">+ Report an Item</a>
+                </div>
+
+                <!-- ================= ITEM CARDS ================= -->
+                <div class="card-grid">
+                    {% for item in items %}
+                    <article class="item-card">
+                        <div class="item-image">
+                            <div class="badge-stack">
+                                <span class="badge badge-{{ item.report_type|lower }}">{{ item.report_type }}</span>
+                                <span class="status-badge status-{{ item.status|lower }}">{{ item.status }}</span>
+                            </div>
+                            {% if item.image %}
+                                <img src="{{ item.image.url }}" alt="{{ item.item_name }}">
+                            {% else %}
+                                <img src="{% static 'images/backpack.svg' %}" alt="FindIt item">
+                            {% endif %}
+                        </div>
+                        <div class="item-card-body">
+                            <span class="category-pill">{{ item.category.category_name }}</span>
+                            <h3>{{ item.item_name }}</h3>
+                            <p class="item-meta"><strong>Location:</strong> {{ item.location }}</p>
+                            <p class="item-meta"><strong>{{ item.display_date_label }}:</strong> {{ item.display_date|date:"M d, Y" }}</p>
+                            <div class="item-card-footer">
+                                <span class="date">ID #{{ item.pk }}</span>
+                                <a class="details-link" href="{% url 'item_detail' item.pk %}">View Details &rarr;</a>
+                            </div>
+                        </div>
+                    </article>
+                    {% empty %}
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <h3>No matching items found</h3>
+                        <p>Try a different search word or clear the filters to see more items.</p>
+                        <a class="btn btn-outline btn-sm" href="{% url 'browse_items' %}">Show All Items</a>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                {% if page_obj.has_other_pages %}
+                <nav class="pagination" aria-label="Item pages">
+                    {% if page_obj.has_previous %}
+                        <a href="?{{ querystring }}{% if querystring %}&amp;{% endif %}page={{ page_obj.previous_page_number }}">&larr; Previous</a>
+                    {% endif %}
+                    {% for num in page_obj.paginator.page_range %}
+                        {% if num == page_obj.number %}
+                            <span class="current">{{ num }}</span>
+                        {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                            <a href="?{{ querystring }}{% if querystring %}&amp;{% endif %}page={{ num }}">{{ num }}</a>
+                        {% endif %}
+                    {% endfor %}
+                    {% if page_obj.has_next %}
+                        <a href="?{{ querystring }}{% if querystring %}&amp;{% endif %}page={{ page_obj.next_page_number }}">Next &rarr;</a>
+                    {% endif %}
+                </nav>
+                {% endif %}
+            </div>
+        </section>
+{% endblock %}

@@ -1,0 +1,170 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}FindIt | University Lost and Found System{% endblock %}
+
+{% block meta_description %}FindIt is the university lost and found system. Report lost or found items and search campus listings.{% endblock %}
+
+{% block content %}
+
+        <!-- ================= HERO SECTION ================= -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <span class="hero-eyebrow">Official Campus Lost &amp; Found</span>
+                    <h1>Lost something on campus? <span>Let's find it together.</span></h1>
+                    <p class="hero-lead">FindIt makes it simple to report, search, and return lost belongings across the university. One place for students, teachers, and staff.</p>
+
+                    <form class="hero-search" action="{% url 'browse_items' %}" method="get" role="search">
+                        <label for="hero-search-input" class="skip-link">Search reported items</label>
+                        <input id="hero-search-input" type="search" name="q" placeholder="Search by item name, category, or place..." aria-label="Search reported items">
+                        <button class="btn btn-primary" type="submit">Search</button>
+                    </form>
+
+                    <div class="hero-actions">
+                        <a class="btn btn-white" href="{% url 'report_lost' %}">Report Lost Item</a>
+                        <a class="btn btn-outline-light" href="{% url 'report_found' %}">Report Found Item</a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div>
+                            <strong>{{ total_reports }}</strong>
+                            <span>Reports submitted</span>
+                        </div>
+                        <div>
+                            <strong>{{ resolved_items }}</strong>
+                            <span>Marked resolved</span>
+                        </div>
+                        <div>
+                            <strong>{{ lost_items }} + {{ found_items }}</strong>
+                            <span>Lost + Found reports</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-art">
+                    <img src="{% static 'images/hero.svg' %}" alt="Illustration of a lost backpack matched with a FindIt listing">
+                    <div class="hero-float top"><span class="dot"></span> Item matched</div>
+                    <div class="hero-float bottom"><span class="dot"></span> Returned safely</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= RECENTLY REPORTED ITEMS ================= -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow">Latest Campus Activity</span>
+                    <h2 class="section-title">Recently Reported Items</h2>
+                    <p class="section-subtitle">The first badge shows Lost or Found. The second badge shows the current item status.</p>
+                </div>
+
+                <div class="card-grid">
+                    {% for item in recent_items %}
+                    <article class="item-card">
+                        <div class="item-image">
+                            <div class="badge-stack">
+                                <span class="badge badge-{{ item.report_type|lower }}">{{ item.report_type }}</span>
+                                <span class="status-badge status-{{ item.status|lower }}">{{ item.status }}</span>
+                            </div>
+                            {% if item.image %}
+                                <img src="{{ item.image.url }}" alt="{{ item.item_name }}">
+                            {% else %}
+                                <img src="{% static 'images/backpack.svg' %}" alt="FindIt item">
+                            {% endif %}
+                        </div>
+                        <div class="item-card-body">
+                            <span class="category-pill">{{ item.category.category_name }}</span>
+                            <h3>{{ item.item_name }}</h3>
+                            <p class="item-meta"><strong>Location:</strong> {{ item.location }}</p>
+                            <p class="item-meta"><strong>Reported:</strong> {{ item.created_at|date:"M d, Y" }}</p>
+                            <div class="item-card-footer">
+                                <span class="date">ID #{{ item.pk }}</span>
+                                <a class="details-link" href="{% url 'item_detail' item.pk %}">View Details &rarr;</a>
+                            </div>
+                        </div>
+                    </article>
+                    {% empty %}
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <h3>No reports yet</h3>
+                        <p>Be the first to report a lost or found item on campus.</p>
+                        <a class="btn btn-primary btn-sm" href="{% url 'report_lost' %}">Report an Item</a>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div style="text-align: center; margin-top: 32px;">
+                    <a class="btn btn-outline" href="{% url 'browse_items' %}">Browse All Items</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= BROWSE BY CATEGORY ================= -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-header center">
+                    <span class="eyebrow">Quick Search</span>
+                    <h2 class="section-title">Browse by Category</h2>
+                    <p class="section-subtitle">Jump straight to the type of item you are looking for.</p>
+                </div>
+                <div class="tab-bar" style="justify-content: center;">
+                    <a href="{% url 'browse_items' %}?category=Bags">Bags</a>
+                    <a href="{% url 'browse_items' %}?category=Electronics">Electronics</a>
+                    <a href="{% url 'browse_items' %}?category=ID%20%26%20Cards">ID &amp; Cards</a>
+                    <a href="{% url 'browse_items' %}?category=Keys">Keys</a>
+                    <a href="{% url 'browse_items' %}?category=Books%20%26%20Notes">Books &amp; Notes</a>
+                    <a href="{% url 'browse_items' %}?category=Personal%20Items">Personal Items</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= HOW THE SYSTEM WORKS ================= -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header center">
+                    <span class="eyebrow">Simple Process</span>
+                    <h2 class="section-title">How FindIt Works</h2>
+                    <p class="section-subtitle">Four easy steps to get your belongings back or return something you found.</p>
+                </div>
+
+                <div class="step-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h3>Create Your Account</h3>
+                        <p>Register with your university email so we can contact you about your reports.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h3>Report the Item</h3>
+                        <p>Fill in the item details, location, date, photo, and contact information.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h3>Search &amp; Match</h3>
+                        <p>Browse lost and found listings using the search bar and filters to find a match.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <h3>Return Safely</h3>
+                        <p>Meet at the campus help desk, confirm ownership, and mark the item as resolved.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CALL TO ACTION ================= -->
+        <section class="section" style="padding-top: 0;">
+            <div class="container">
+                <div class="cta-banner">
+                    <div>
+                        <h2>Found something that is not yours?</h2>
+                        <p>Post it on FindIt today and help a student get their item back.</p>
+                    </div>
+                    <div class="btn-group">
+                        <a class="btn btn-white" href="{% url 'report_found' %}">Report Found Item</a>
+                        <a class="btn btn-outline-light" href="{% url 'report_lost' %}">Report Lost Item</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+{% endblock %}

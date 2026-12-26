@@ -1,0 +1,168 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ item.item_name }} | FindIt{% endblock %}
+
+{% block meta_description %}View item details, status, and approved contact information.{% endblock %}
+
+{% block content %}
+
+        <!-- ================= PAGE HEADER ================= -->
+        <section class="page-header">
+            <div class="container">
+                <div class="breadcrumb"><a href="{% url 'home' %}">Home</a> / <a href="{% url 'browse_items' %}">Browse Items</a> / Item #{{ item.pk }}</div>
+                <h1>{{ item.item_name }}</h1>
+                <p>Check the description, status, and approved contact details before arranging a return.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+
+                <!-- ================= ITEM DETAILS GRID ================= -->
+                <div class="details-grid">
+                    <div>
+                        <div class="details-image-card">
+                            <div class="badge-stack">
+                                <span class="badge badge-{{ item.report_type|lower }}">{{ item.report_type }}</span>
+                                <span class="status-badge status-{{ item.status|lower }}">{{ item.status }}</span>
+                            </div>
+                            {% if item.image %}
+                                <img src="{{ item.image.url }}" alt="{{ item.item_name }}">
+                            {% else %}
+                                <img src="{% static 'images/backpack.svg' %}" alt="{{ item.item_name }}">
+                            {% endif %}
+                        </div>
+
+                        <div class="info-card" style="margin-top: 20px;">
+                            <h1>{{ item.item_name }}</h1>
+                            <span class="category-pill">{{ item.category.category_name }}</span>
+
+                            <div class="detail-list">
+                                <div>
+                                    <span>Report Type</span>
+                                    <strong>{{ item.report_type }} Item</strong>
+                                </div>
+                                <div>
+                                    <span>Item Status</span>
+                                    <strong><span class="status-badge status-{{ item.status|lower }}">{{ item.status }}</span></strong>
+                                </div>
+                                <div>
+                                    <span>Category</span>
+                                    <strong>{{ item.category.category_name }}</strong>
+                                </div>
+                                <div>
+                                    <span>Report ID</span>
+                                    <strong>#{{ item.pk }}</strong>
+                                </div>
+                                <div>
+                                    <span>Location</span>
+                                    <strong>{{ item.location }}</strong>
+                                </div>
+                                <div>
+                                    <span>{{ item.display_date_label }}</span>
+                                    <strong>{{ item.display_date|date:"F d, Y" }}</strong>
+                                </div>
+                            </div>
+
+                            <div class="description-box">
+                                <h2>Item Description</h2>
+                                <p>{{ item.description|linebreaksbr }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <!-- Approved contact information only (shown with owner consent) -->
+                        <div class="contact-card">
+                            <h2>Approved Contact Information</h2>
+                            {% if item.contact_consent %}
+                            <p class="contact-note">These details were approved by the report owner. Please be respectful and meet only in a public campus area.</p>
+
+                            <div class="contact-row">
+                                <span>Email Address</span>
+                                <a href="mailto:{{ item.email }}">{{ item.email }}</a>
+                            </div>
+
+                            <div class="contact-row">
+                                <span>Phone Number</span>
+                                <a href="tel:{{ item.phone }}">{{ item.phone }}</a>
+                            </div>
+
+                            {% if item.pickup_location %}
+                            <div class="contact-row">
+                                <span>Preferred Pickup Location</span>
+                                <strong>{{ item.pickup_location }}</strong>
+                            </div>
+                            {% endif %}
+                            {% else %}
+                            <p class="contact-note">The owner has not approved public contact details for this item. Please use the Campus Help Desk at Main Library, Ground Floor, and mention Report ID #{{ item.pk }}.</p>
+                            {% endif %}
+                        </div>
+
+                        <div class="side-card">
+                            <h2>How to Claim or Return</h2>
+                            <ul class="safety-list">
+                                <li>Contact the reporter using the approved email or phone number, or visit the Campus Help Desk.</li>
+                                <li>Describe something unique inside the item to confirm ownership.</li>
+                                <li>Meet at the pickup location or the Campus Help Desk.</li>
+                                <li>Ask the help desk to update the status to Claimed or Resolved.</li>
+                            </ul>
+                        </div>
+
+                        <div class="side-card">
+                            <h2>Stay Safe</h2>
+                            <p>Never share passwords, full student ID numbers, or bank details. FindIt staff will never ask for money to return an item.</p>
+                            {% if item.contact_consent %}
+                            <a class="btn btn-primary btn-block" href="mailto:{{ item.email }}">Contact Reporter</a>
+                            {% else %}
+                            <a class="btn btn-primary btn-block" href="{% url 'browse_items' %}">Back to Browse Items</a>
+                            {% endif %}
+                        </div>
+
+                        <a class="btn btn-outline btn-block" href="{% url 'browse_items' %}">&larr; Back to Browse Items</a>
+                    </div>
+                </div>
+
+                <!-- ================= SIMILAR ITEMS ================= -->
+                <div style="margin-top: 56px;">
+                    <div class="section-header">
+                        <span class="eyebrow">More Listings</span>
+                        <h2 class="section-title">Other Recent Items</h2>
+                    </div>
+
+                    <div class="card-grid three">
+                        {% for related in similar_items %}
+                        <article class="item-card">
+                            <div class="item-image">
+                                <div class="badge-stack">
+                                    <span class="badge badge-{{ related.report_type|lower }}">{{ related.report_type }}</span>
+                                    <span class="status-badge status-{{ related.status|lower }}">{{ related.status }}</span>
+                                </div>
+                                {% if related.image %}
+                                    <img src="{{ related.image.url }}" alt="{{ related.item_name }}">
+                                {% else %}
+                                    <img src="{% static 'images/backpack.svg' %}" alt="FindIt item">
+                                {% endif %}
+                            </div>
+                            <div class="item-card-body">
+                                <span class="category-pill">{{ related.category.category_name }}</span>
+                                <h3>{{ related.item_name }}</h3>
+                                <p class="item-meta"><strong>Location:</strong> {{ related.location }}</p>
+                                <div class="item-card-footer">
+                                    <span class="date">ID #{{ related.pk }}</span>
+                                    <a class="details-link" href="{% url 'item_detail' related.pk %}">View Details &rarr;</a>
+                                </div>
+                            </div>
+                        </article>
+                        {% empty %}
+                        <div class="empty-state" style="grid-column: 1 / -1;">
+                            <p>No other recent items to show yet.</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+            </div>
+        </section>
+{% endblock %}
