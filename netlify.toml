@@ -1,4 +1,4 @@
-﻿[build]
+[build]
   publish = "FindIt/frontend_original"
 
 [[redirects]]
